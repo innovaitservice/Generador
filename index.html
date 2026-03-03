@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Generador datos cliente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.5); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(107, 114, 128, 0.8); }
+        
+        .fade-in { animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        select { -webkit-appearance: none; appearance: none; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark .glass-card {
+            background: rgba(17, 24, 39, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .dark .glass-input {
+            background: rgba(31, 41, 55, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+        .dark .glass-input::placeholder { color: rgba(156, 163, 175, 0.7); }
+        select option { background-color: white; color: black; }
+        .dark select option { background-color: #1f2937; color: white; }
+    </style>
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f97316">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Datos cliente">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 min-h-screen font-sans text-slate-800 dark:text-slate-100 antialiased selection:bg-orange-500/30 pb-4 sm:pb-10 transition-colors duration-500 relative overflow-x-hidden">
+
+    <!-- Fondo líquido animado -->
+    <div class="fixed inset-0 w-full h-full pointer-events-none z-[-1] overflow-hidden">
+        <div class="absolute top-[-5%] left-[-10%] w-72 sm:w-96 h-72 sm:h-96 bg-orange-500/40 dark:bg-orange-800/40 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-[60px] sm:blur-[80px] animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-80 sm:w-[30rem] h-80 sm:h-[30rem] bg-amber-500/40 dark:bg-amber-800/40 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-[60px] sm:blur-[80px] animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-10%] left-[10%] w-64 sm:w-[25rem] h-64 sm:h-[25rem] bg-orange-600/40 dark:bg-orange-900/40 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-[60px] sm:blur-[80px] animate-blob animation-delay-4000"></div>
+    </div>
+
+    <div class="max-w-5xl mx-auto p-3 sm:p-6 lg:p-8 pt-3 sm:pt-8 relative z-10">
+        
+        <!-- Encabezado hiper-compacto en línea -->
+        <header class="mb-3 sm:mb-6 flex justify-between items-center w-full">
+            <div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white drop-shadow-sm">Generador datos cliente</h1>
+                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-lg font-medium leading-tight hidden sm:block mt-1">Crea accesos fluidos para tus clientes.</p>
+            </div>
+            <button id="themeToggle" class="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 rounded-full glass-card flex items-center justify-center text-slate-700 dark:text-slate-200 hover:scale-110 transition-transform shadow-md">
+                <i class="fa-solid fa-moon text-lg sm:text-xl dark:hidden"></i>
+                <i class="fa-solid fa-sun text-lg sm:text-xl hidden dark:block"></i>
+            </button>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-8">
+            
+            <!-- Panel de Entrada -->
+            <div class="lg:col-span-7 space-y-3 sm:space-y-6">
+                
+                <div class="glass-card rounded-[1.25rem] sm:rounded-[2rem] shadow-lg overflow-hidden p-4 sm:p-8 relative">
+                    <div class="space-y-3 sm:space-y-5 relative z-10">
+                        <div>
+                            <label for="m3uLink" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1 sm:mb-2 ml-1">Enlace Xtream Codes</label>
+                            <textarea id="m3uLink" rows="2" class="w-full px-3 py-2 sm:px-5 sm:py-4 rounded-xl sm:rounded-2xl glass-input focus:ring-2 focus:ring-orange-500/50 outline-none transition-all resize-none shadow-inner text-sm" placeholder="Pega el enlace completo aquí..."></textarea>
+                            <p id="error-msg" class="text-red-500 dark:text-red-400 text-xs mt-1 hidden flex items-center ml-1 font-medium"><i class="fa-solid fa-circle-exclamation mr-1.5"></i> Formato no reconocido.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 sm:gap-5">
+                            <div>
+                                <label for="duration" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1 sm:mb-2 ml-1">Suscripción</label>
+                                <div class="relative">
+                                    <select id="duration" class="w-full px-3 py-2 sm:px-5 sm:py-4 rounded-xl sm:rounded-2xl glass-input focus:ring-2 focus:ring-orange-500/50 outline-none transition-all shadow-inner font-medium text-sm cursor-pointer">
+                                        <option value="1">1 Mes</option>
+                                        <option value="3">3 Meses</option>
+                                        <option value="6">6 Meses</option>
+                                        <option value="12">1 Año</option>
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                                        <i class="fa-solid fa-chevron-down text-xs sm:text-base"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="connections" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1 sm:mb-2 ml-1">Conexiones</label>
+                                <input type="number" id="connections" min="1" max="10" value="1" class="w-full px-3 py-2 sm:px-5 sm:py-4 rounded-xl sm:rounded-2xl glass-input focus:ring-2 focus:ring-orange-500/50 outline-none transition-all shadow-inner font-medium text-sm text-center">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="clientName" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1 sm:mb-2 ml-1">Nombre del cliente</label>
+                            <input type="text" id="clientName" placeholder="Ej: Juan Pérez" class="w-full px-3 py-2 sm:px-5 sm:py-4 rounded-xl sm:rounded-2xl glass-input focus:ring-2 focus:ring-orange-500/50 outline-none transition-all shadow-inner font-medium text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-[1.25rem] sm:rounded-[2rem] shadow-lg overflow-hidden p-4 sm:p-8">
+                    <!-- NUEVO: Toggle Mostrar M3U -->
+                    <div class="flex items-center justify-between mb-4 border-b border-slate-200/50 dark:border-slate-700/50 pb-4">
+                        <div class="pr-2">
+                            <span class="block text-sm sm:text-base font-semibold text-slate-800 dark:text-white leading-tight">Incluir Enlace M3U</span>
+                            <span class="text-[10px] sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5 block">Mostrar URL en el resultado.</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                            <input type="checkbox" id="showM3uToggle" class="sr-only peer" checked>
+                            <div class="w-11 h-6 sm:w-14 sm:h-8 bg-slate-300/50 dark:bg-slate-700/50 backdrop-blur-sm rounded-full peer peer-focus:ring-2 peer-focus:ring-orange-400/50 peer-checked:after:translate-x-5 sm:peer-checked:after:translate-x-6 after:content-[''] after:absolute after:top-[2px] sm:after:top-[4px] after:left-[2px] sm:after:left-[4px] after:bg-white after:rounded-full after:h-5 after:w-5 sm:after:h-6 sm:after:w-6 after:transition-all after:shadow-sm peer-checked:bg-orange-500/80"></div>
+                        </label>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-3 sm:mb-4">
+                        <div class="pr-2">
+                            <span class="block text-sm sm:text-base font-semibold text-slate-800 dark:text-white leading-tight">Contraseña manual</span>
+                            <span class="text-[10px] sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5 block">Igual al usuario si se apaga.</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                            <input type="checkbox" id="manualPassToggle" class="sr-only peer">
+                            <div class="w-11 h-6 sm:w-14 sm:h-8 bg-slate-300/50 dark:bg-slate-700/50 backdrop-blur-sm rounded-full peer peer-focus:ring-2 peer-focus:ring-orange-400/50 peer-checked:after:translate-x-5 sm:peer-checked:after:translate-x-6 after:content-[''] after:absolute after:top-[2px] sm:after:top-[4px] after:left-[2px] sm:after:left-[4px] after:bg-white after:rounded-full after:h-5 after:w-5 sm:after:h-6 sm:after:w-6 after:transition-all after:shadow-sm peer-checked:bg-orange-500/80"></div>
+                        </label>
+                    </div>
+                    
+                    <div id="manualPassContainer" class="hidden mb-4 sm:mb-6 fade-in">
+                        <input type="text" id="manualPassInput" placeholder="Escribe la contraseña deseada" class="w-full px-3 py-2 sm:px-5 sm:py-4 rounded-xl sm:rounded-2xl glass-input focus:ring-2 focus:ring-orange-500/50 outline-none transition-all shadow-inner font-medium text-sm">
+                    </div>
+
+                    <div class="flex gap-2 sm:gap-4 mt-3 sm:mt-6">
+                        <button id="clearBtn" class="w-1/4 sm:w-1/3 bg-white/40 hover:bg-white/60 dark:bg-slate-800/40 backdrop-blur-md active:scale-95 text-slate-700 dark:text-slate-200 font-bold py-2.5 sm:py-4 px-2 sm:px-4 rounded-xl sm:rounded-2xl transition-all shadow-md border border-white/30 dark:border-slate-600/30 text-sm sm:text-base flex justify-center items-center">
+                            <i class="fa-solid fa-trash-can"></i> <span class="hidden sm:inline ml-2">Limpiar</span>
+                        </button>
+                        
+                        <button id="generateBtn" class="w-3/4 sm:w-2/3 bg-orange-600/80 hover:bg-orange-600 dark:bg-orange-500/80 backdrop-blur-md active:scale-95 text-white font-bold py-2.5 sm:py-4 px-3 sm:px-4 rounded-xl sm:rounded-2xl transition-all shadow-md shadow-orange-500/30 border border-orange-400/30 text-sm sm:text-base flex justify-center items-center">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Generar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Salida -->
+            <div class="lg:col-span-5 flex flex-col h-full relative">
+                <div class="glass-card rounded-[1.25rem] sm:rounded-[2rem] shadow-lg p-4 sm:p-8 flex flex-col flex-grow relative overflow-hidden">
+                    
+                    <div class="flex justify-between items-center mb-2 sm:mb-5">
+                        <h2 class="text-sm sm:text-xl font-bold text-slate-800 dark:text-white flex items-center">
+                            <i class="fa-solid fa-bolt text-yellow-500 mr-2"></i> Resultado
+                        </h2>
+                        <span id="success-badge" class="hidden bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-bold px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl border border-emerald-500/30 backdrop-blur-sm fade-in flex items-center">
+                            <i class="fa-solid fa-check mr-1"></i> Copiado
+                        </span>
+                    </div>
+
+                    <div class="flex-grow flex flex-col relative">
+                        <textarea id="outputMessage" class="w-full h-36 sm:h-full px-3 py-3 sm:px-5 sm:py-5 rounded-xl sm:rounded-2xl glass-input focus:ring-2 focus:ring-orange-500/50 outline-none resize-none text-slate-800 dark:text-slate-200 font-mono text-xs sm:text-sm leading-relaxed custom-scrollbar mb-3 sm:mb-5 shadow-inner" readonly placeholder="Tus datos aparecerán aquí..."></textarea>
+                    </div>
+                    
+                    <button id="copyBtn" class="w-full bg-emerald-500/80 hover:bg-emerald-500 backdrop-blur-md active:scale-95 text-white font-bold py-2.5 sm:py-4 px-3 sm:px-4 rounded-xl sm:rounded-2xl transition-all shadow-md shadow-emerald-500/20 border border-emerald-400/30 disabled:opacity-40 disabled:active:scale-100 disabled:cursor-not-allowed text-sm sm:text-base flex justify-center items-center" disabled>
+                        <i class="fa-regular fa-copy mr-2"></i> Copiar Mensaje
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Script a prueba de fallos -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const htmlElement = document.documentElement;
+            const themeToggleBtn = document.getElementById('themeToggle');
+            
+            // FUNCIONES BLINDADAS PARA ANDROID (content://)
+            // Esto evita que el script se muera al intentar leer la memoria del móvil
+            function obtenerTemaSeguro() {
+                try { return localStorage.getItem('theme'); } catch(e) { return null; }
+            }
+            function guardarTemaSeguro(tema) {
+                try { localStorage.setItem('theme', tema); } catch(e) {}
+            }
+
+            // Tema oscuro simplificado y ultra seguro
+            try {
+                const temaGuardado = obtenerTemaSeguro();
+                if (temaGuardado === 'dark' || (!temaGuardado && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    htmlElement.classList.add('dark');
+                }
+            } catch(e) { 
+                console.warn("Modo oscuro restringido, pero la app sigue funcionando."); 
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                guardarTemaSeguro(htmlElement.classList.contains('dark') ? 'dark' : 'light');
+            });
+
+            // Elementos DOM
+            const m3uLinkInput = document.getElementById('m3uLink');
+            const durationSelect = document.getElementById('duration');
+            const connectionsInput = document.getElementById('connections');
+            const clientNameInput = document.getElementById('clientName');
+            const generateBtn = document.getElementById('generateBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const outputMessage = document.getElementById('outputMessage');
+            const copyBtn = document.getElementById('copyBtn');
+            const errorMsg = document.getElementById('error-msg');
+            const successBadge = document.getElementById('success-badge');
+            
+            const manualPassToggle = document.getElementById('manualPassToggle');
+            const manualPassContainer = document.getElementById('manualPassContainer');
+            const manualPassInput = document.getElementById('manualPassInput');
+            const showM3uToggle = document.getElementById('showM3uToggle');
+
+            // Toggle manual pass
+            manualPassToggle.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    manualPassContainer.classList.remove('hidden');
+                } else {
+                    manualPassContainer.classList.add('hidden');
+                }
+            });
+
+            // Limpiar
+            clearBtn.addEventListener('click', () => {
+                m3uLinkInput.value = '';
+                clientNameInput.value = '';
+                durationSelect.value = '1';
+                connectionsInput.value = '1';
+                outputMessage.value = '';
+                
+                manualPassToggle.checked = false;
+                manualPassContainer.classList.add('hidden');
+                manualPassInput.value = '';
+                showM3uToggle.checked = true;
+                
+                errorMsg.classList.add('hidden');
+                successBadge.classList.add('hidden');
+                copyBtn.disabled = true;
+            });
+
+            // Utilidades
+            function generateUsername(name) {
+                return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]/g, "");      
+            }
+
+            function parseM3uParams(urlStr) {
+                let user = ''; let pass = '';
+                try {
+                    const url = new URL(urlStr);
+                    user = url.searchParams.get('username') || '';
+                    pass = url.searchParams.get('password') || '';
+                } catch (e) {}
+
+                if (!user || !pass) {
+                    const userMatch = urlStr.match(/username=([^&]+)/i);
+                    const passMatch = urlStr.match(/password=([^&]+)/i);
+                    if (userMatch && passMatch) {
+                        user = userMatch[1]; pass = passMatch[1];
+                    } else {
+                        const pathM3uMatch = urlStr.match(/\/([^\/?]+)\/([^\/?]+)\/m3u_plus/i);
+                        if (pathM3uMatch) {
+                            user = pathM3uMatch[1]; pass = pathM3uMatch[2];
+                        } else {
+                            const playlistMatch = urlStr.match(/\/playlist\/([^\/?]+)\/([^\/?]+)/i);
+                            if (playlistMatch) {
+                                user = playlistMatch[1]; pass = playlistMatch[2];
+                            }
+                        }
+                    }
+                }
+                return { user, pass };
+            }
+
+            function calculateExpiryDate(monthsToAdd) {
+                const date = new Date();
+                date.setMonth(date.getMonth() + parseInt(monthsToAdd));
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+                return `${day}/${month}/${year}`;
+            }
+
+            // GENERAR (Protegido contra errores)
+            generateBtn.addEventListener('click', () => {
+                try {
+                    const rawLink = m3uLinkInput.value.trim();
+                    const duration = durationSelect.value;
+                    const connections = connectionsInput.value;
+                    const clientName = clientNameInput.value.trim();
+
+                    errorMsg.classList.add('hidden');
+                    successBadge.classList.add('hidden');
+
+                    let user = ''; let pass = ''; let m3uText = '';
+
+                    if (rawLink) {
+                        const parsed = parseM3uParams(rawLink);
+                        user = parsed.user; pass = parsed.pass;
+
+                        if (!user || !pass) {
+                            errorMsg.classList.remove('hidden');
+                            return;
+                        }
+                        
+                        // Solo añadimos el texto del M3U si el interruptor está encendido
+                        if (showM3uToggle.checked) {
+                            m3uText = `\n🔗 *Enlace M3U:*\n${rawLink}\n`;
+                        }
+                    } else {
+                        if (!clientName) {
+                            errorMsg.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i> Ingresa un enlace M3U o el nombre.';
+                            errorMsg.classList.remove('hidden');
+                            return;
+                        }
+                        user = generateUsername(clientName); pass = user;
+                    }
+
+                    if (manualPassToggle.checked && manualPassInput.value.trim() !== '') {
+                        pass = manualPassInput.value.trim();
+                    }
+
+                    const expiryDate = calculateExpiryDate(duration);
+                    const greeting = clientName ? `¡Hola *${clientName}*! 👋` : '¡Hola! 👋';
+                    
+                    const finalMessage = `${greeting} Aquí tienes los datos de tu suscripción activada:
+
+👤 *Usuario:* ${user}
+🔑 *Contraseña:* ${pass}${m3uText}
+📅 *Vencimiento:* ${expiryDate}
+📺 *Conexiones permitidas:* ${connections}
+
+⚠️ _Te recordamos no usar los datos en más dispositivos de los permitidos simultáneamente._
+¡Gracias por tu confianza y que lo disfrutes! 🍿`;
+
+                    outputMessage.value = finalMessage;
+                    copyBtn.disabled = false;
+                    
+                    outputMessage.classList.add('fade-in');
+                    setTimeout(() => outputMessage.classList.remove('fade-in'), 400);
+                    
+                    // Desplazamiento seguro
+                    if(window.innerWidth < 1024) {
+                        const target = document.querySelector('.lg\\:col-span-5');
+                        if(target) {
+                            try { target.scrollIntoView({ behavior: 'smooth', block: 'end' }); } 
+                            catch(e) { target.scrollIntoView(); } // Fallback
+                        }
+                    }
+                } catch (error) {
+                    // Si algo explota, lo mostramos aquí para saber qué es
+                    outputMessage.value = "❌ ERROR: " + error.message;
+                    copyBtn.disabled = true;
+                }
+            });
+
+            // COPIAR
+            copyBtn.addEventListener('click', () => {
+                try {
+                    outputMessage.select();
+                    outputMessage.setSelectionRange(0, 99999);
+                    document.execCommand('copy');
+                    
+                    successBadge.classList.remove('hidden');
+                    setTimeout(() => { successBadge.classList.add('hidden'); }, 3000);
+                    
+                    window.getSelection().removeAllRanges();
+                } catch (err) {
+                    outputMessage.value = "Error al copiar: " + err.message;
+                }
+            });
+        });
+    </script>
+
+    <!-- PWA Service Worker -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    </script>
+
+</body>
+</html>
+
+
+
+
+
